@@ -1,0 +1,5 @@
+dist/
+graphify-out/
+.vs/
+*.user
+Thumbs.db
