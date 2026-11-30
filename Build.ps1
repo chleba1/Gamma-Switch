@@ -31,6 +31,8 @@ $releaseIcon = Join-Path $dist 'GammaSwitch.ico'
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Install.ps1') -Destination $installer -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Install-GammaSwitch.cmd') -Destination $setup -Force
 Copy-Item -LiteralPath $iconPath -Destination $releaseIcon -Force
+$license = Join-Path $dist 'LICENSE'
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination $license -Force
 $archive = Join-Path $dist 'GammaSwitch-Windows.zip'
-Compress-Archive -LiteralPath $launcher,$silentLauncher,$installer,$setup,$releaseIcon -DestinationPath $archive -Force
+Compress-Archive -LiteralPath $launcher,$silentLauncher,$installer,$setup,$releaseIcon,$license -DestinationPath $archive -Force
 Write-Host "Built $archive"

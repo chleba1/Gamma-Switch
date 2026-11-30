@@ -41,3 +41,7 @@ Gamma Switch uses the Win32 display gamma ramp. Driver support varies. With mult
 ## Remove
 
 Exit from the tray, remove the **GammaSwitch** Desktop shortcut, and remove the **GammaSwitch** folder under `%LOCALAPPDATA%`. The folder also contains saved preferences.
+
+## License
+
+Gamma Switch is released under the [MIT License](LICENSE). Anyone may use, modify, and redistribute it.

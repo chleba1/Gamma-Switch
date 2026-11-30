@@ -364,7 +364,7 @@ public sealed class GammaSwitch : Form
             ShowInTaskbar=false;
             AutoScaleMode=AutoScaleMode.Dpi;
             ClientSize=new Size(720,255);
-            hint.Text="Click a key or press it on your keyboard or mouse.";
+            hint.Text="Click a key or press it on your keyboard or mouse. Esc closes this window.";
             hint.Location=new Point(12,12);
             ctrl.Location=new Point(12,34);
             alt.Location=new Point(65,34);
@@ -430,6 +430,11 @@ public sealed class GammaSwitch : Form
 
         protected override bool ProcessCmdKey(ref Message message,Keys chord)
         {
+            if(chord==Keys.Escape)
+            {
+                Close();
+                return true;
+            }
             var key=chord&Keys.KeyCode;
             if(key!=Keys.ControlKey && key!=Keys.ShiftKey && key!=Keys.Menu &&
                key!=Keys.LWin && key!=Keys.RWin) Pick(chord);
